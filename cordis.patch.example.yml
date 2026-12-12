@@ -1,0 +1,25 @@
+# Example row for a DSH profile's cordis.patch.yml.
+# Copy it into the existing insert list and replace the path with an absolute
+# path to startup.js. Forward slashes work on Windows.
+- insert:
+    - id: stale-session-sweeper
+      name: '/absolute/path/to/dsh-stale-session-sweeper/startup.js'
+      config:
+        enabled: true
+        days: 3
+        initialDelaySeconds: 20
+        onlyUngrouped: true
+        includeWorkspacePaths: []
+        includeSubagents: false
+        dryRun: false
+        logFile: ''
+
+# To cover workspaces as well as ungrouped Sessions:
+#
+#        onlyUngrouped: false
+#        includeWorkspacePaths:
+#          - '/path/to/workspace-a'
+#          - '/path/to/workspace-b'
+#
+# An empty includeWorkspacePaths with onlyUngrouped: false means every
+# workspace.
