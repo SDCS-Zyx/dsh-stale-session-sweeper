@@ -31,8 +31,13 @@ function numberField(value, fallback, field, { min = 0 } = {}) {
   return number
 }
 
+function pathKey(value) {
+  const normalized = normalize(String(value)).replace(/[\\/]+$/u, '')
+  return process.platform === 'win32' ? normalized.toLowerCase() : normalized
+}
+
 function pathSet(values) {
-  return new Set(values.map((value) => normalize(String(value)).replace(/[\\/]+$/u, '').toLowerCase()))
+  return new Set(values.map(pathKey))
 }
 
 function localStamp() {
@@ -148,7 +153,7 @@ export function apply(ctx, rawConfig) {
       const outOfScope = new Set()
       for (const workspace of registry.list()) {
         const target = !config.onlyUngrouped
-          && (includedPaths.size === 0 || includedPaths.has(normalize(workspace.path).replace(/[\\/]+$/u, '').toLowerCase()))
+          && (includedPaths.size === 0 || includedPaths.has(pathKey(workspace.path)))
           ? inScope
           : outOfScope
         for (const id of workspace.sessionIds) target.add(String(id))

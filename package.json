@@ -1,6 +1,6 @@
 {
   "name": "dsh-stale-session-sweeper",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Unofficial DeepSeek Harness (DSH) plugin: archive stale Sessions once per startup",
   "type": "module",
   "main": "startup.js",
